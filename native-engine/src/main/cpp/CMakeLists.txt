@@ -23,9 +23,11 @@ target_link_libraries(
     ${log-lib}
 )
 
-# Support 16 KB ELF alignment required on Android 15/16+ (API 35+) devices
-target_link_options(
-    blackbox_native
-    PRIVATE
-    "-Wl,-z,max-page-size=16384"
-)
+# Support 16 KB ELF alignment required on Android 15/16+ (API 35+) 64-bit devices
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    target_link_options(
+        blackbox_native
+        PRIVATE
+        "-Wl,-z,max-page-size=16384"
+    )
+endif()
