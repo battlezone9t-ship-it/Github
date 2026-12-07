@@ -119,7 +119,7 @@ fun SandboxInspectorDialog(
             )
             if (!state.session?.lastError.isNullOrBlank()) {
               Text(
-                text = "Last fault: ${state.session?.lastError}",
+                text = "Last fault: ${state.session.lastError}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = StatusCrimson,
               )

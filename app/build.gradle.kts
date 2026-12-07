@@ -27,6 +27,10 @@ android {
     }
   }
 
+  if (findProperty("enableNativeBuild")?.toString()?.toBooleanStrictOrNull() == true) {
+    ndkVersion = "27.2.12479018"
+  }
+
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
   // and updating Android apps in AI Studio.
   signingConfigs {
